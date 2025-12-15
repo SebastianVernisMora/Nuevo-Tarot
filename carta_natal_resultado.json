@@ -1,0 +1,849 @@
+{
+  "birth_chart": {
+    "aspects": [
+      {
+        "angle": 45,
+        "applying": false,
+        "aspect": "Semi-cuadratura",
+        "aspect_symbol": "∠",
+        "exact_angle": 44.87118585692332,
+        "max_orb": 2,
+        "nature": "minor",
+        "orb": 0.12881414307668138,
+        "planet1": {
+          "id": 0,
+          "longitude": 54.73758999222477,
+          "name": "Sol",
+          "symbol": "☉"
+        },
+        "planet2": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        }
+      },
+      {
+        "angle": 180,
+        "applying": false,
+        "aspect": "Oposición",
+        "aspect_symbol": "☍",
+        "exact_angle": 179.56638988252885,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 0.4336101174711473,
+        "planet1": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        },
+        "planet2": {
+          "id": 7,
+          "longitude": 279.17516573167694,
+          "name": "Urano",
+          "symbol": "♅"
+        }
+      },
+      {
+        "angle": 120,
+        "applying": false,
+        "aspect": "Trígono",
+        "aspect_symbol": "△",
+        "exact_angle": 119.49423148049263,
+        "max_orb": 8,
+        "nature": "harmonious",
+        "orb": 0.5057685195073702,
+        "planet1": {
+          "id": 0,
+          "longitude": 54.73758999222477,
+          "name": "Sol",
+          "symbol": "☉"
+        },
+        "planet2": {
+          "id": 6,
+          "longitude": 295.24335851173214,
+          "name": "Saturno",
+          "symbol": "♄"
+        }
+      },
+      {
+        "angle": 135,
+        "applying": true,
+        "aspect": "Sesquicuadratura",
+        "aspect_symbol": "⚼",
+        "exact_angle": 135.56242426054783,
+        "max_orb": 2,
+        "nature": "minor",
+        "orb": 0.5624242605478287,
+        "planet1": {
+          "id": 0,
+          "longitude": 54.73758999222477,
+          "name": "Sol",
+          "symbol": "☉"
+        },
+        "planet2": {
+          "id": 7,
+          "longitude": 279.17516573167694,
+          "name": "Urano",
+          "symbol": "♅"
+        }
+      },
+      {
+        "angle": 150,
+        "applying": false,
+        "aspect": "Quincuncio",
+        "aspect_symbol": "⚻",
+        "exact_angle": 149.36193505670812,
+        "max_orb": 2,
+        "nature": "minor",
+        "orb": 0.6380649432918801,
+        "planet1": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        },
+        "planet2": {
+          "id": 10,
+          "longitude": 310.24684079243997,
+          "name": "Nodo Norte",
+          "symbol": "☊"
+        }
+      },
+      {
+        "angle": 30,
+        "applying": false,
+        "aspect": "Semi-sextil",
+        "aspect_symbol": "⚺",
+        "exact_angle": 31.071675060763027,
+        "max_orb": 2,
+        "nature": "minor",
+        "orb": 1.0716750607630274,
+        "planet1": {
+          "id": 7,
+          "longitude": 279.17516573167694,
+          "name": "Urano",
+          "symbol": "♅"
+        },
+        "planet2": {
+          "id": 10,
+          "longitude": 310.24684079243997,
+          "name": "Nodo Norte",
+          "symbol": "☊"
+        }
+      },
+      {
+        "angle": 90,
+        "applying": false,
+        "aspect": "Cuadratura",
+        "aspect_symbol": "□",
+        "exact_angle": 88.87473252851248,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 1.1252674714875184,
+        "planet1": {
+          "id": 3,
+          "longitude": 13.222395389331822,
+          "name": "Venus",
+          "symbol": "♀"
+        },
+        "planet2": {
+          "id": 8,
+          "longitude": 284.34766286081936,
+          "name": "Neptuno",
+          "symbol": "♆"
+        }
+      },
+      {
+        "angle": 120,
+        "applying": true,
+        "aspect": "Trígono",
+        "aspect_symbol": "△",
+        "exact_angle": 118.79940523424239,
+        "max_orb": 8,
+        "nature": "harmonious",
+        "orb": 1.2005947657576144,
+        "planet1": {
+          "id": 2,
+          "longitude": 37.97457096591934,
+          "name": "Mercurio",
+          "symbol": "☿"
+        },
+        "planet2": {
+          "id": 7,
+          "longitude": 279.17516573167694,
+          "name": "Urano",
+          "symbol": "♅"
+        }
+      },
+      {
+        "angle": 60,
+        "applying": false,
+        "aspect": "Sextil",
+        "aspect_symbol": "⚹",
+        "exact_angle": 61.63420488322875,
+        "max_orb": 6,
+        "nature": "harmonious",
+        "orb": 1.6342048832287475,
+        "planet1": {
+          "id": 2,
+          "longitude": 37.97457096591934,
+          "name": "Mercurio",
+          "symbol": "☿"
+        },
+        "planet2": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        }
+      },
+      {
+        "angle": 60,
+        "applying": false,
+        "aspect": "Sextil",
+        "aspect_symbol": "⚹",
+        "exact_angle": 58.190033914487,
+        "max_orb": 6,
+        "nature": "harmonious",
+        "orb": 1.8099660855129969,
+        "planet1": {
+          "id": 8,
+          "longitude": 284.34766286081936,
+          "name": "Neptuno",
+          "symbol": "♆"
+        },
+        "planet2": {
+          "id": 9,
+          "longitude": 226.15762894633235,
+          "name": "Plutón",
+          "symbol": "♇"
+        }
+      },
+      {
+        "angle": 90,
+        "applying": false,
+        "aspect": "Cuadratura",
+        "aspect_symbol": "□",
+        "exact_angle": 87.72773017347936,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 2.272269826520642,
+        "planet1": {
+          "id": 2,
+          "longitude": 37.97457096591934,
+          "name": "Mercurio",
+          "symbol": "☿"
+        },
+        "planet2": {
+          "id": 10,
+          "longitude": 310.24684079243997,
+          "name": "Nodo Norte",
+          "symbol": "☊"
+        }
+      },
+      {
+        "angle": 120,
+        "applying": true,
+        "aspect": "Trígono",
+        "aspect_symbol": "△",
+        "exact_angle": 122.43924510728306,
+        "max_orb": 8,
+        "nature": "harmonious",
+        "orb": 2.4392451072830568,
+        "planet1": {
+          "id": 4,
+          "longitude": 348.5968740536154,
+          "name": "Marte",
+          "symbol": "♂"
+        },
+        "planet2": {
+          "id": 9,
+          "longitude": 226.15762894633235,
+          "name": "Plutón",
+          "symbol": "♇"
+        }
+      },
+      {
+        "angle": 60,
+        "applying": false,
+        "aspect": "Sextil",
+        "aspect_symbol": "⚹",
+        "exact_angle": 62.97555459689187,
+        "max_orb": 6,
+        "nature": "harmonious",
+        "orb": 2.975554596891868,
+        "planet1": {
+          "id": 3,
+          "longitude": 13.222395389331822,
+          "name": "Venus",
+          "symbol": "♀"
+        },
+        "planet2": {
+          "id": 10,
+          "longitude": 310.24684079243997,
+          "name": "Nodo Norte",
+          "symbol": "☊"
+        }
+      },
+      {
+        "angle": 90,
+        "applying": false,
+        "aspect": "Cuadratura",
+        "aspect_symbol": "□",
+        "exact_angle": 86.38638045981627,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 3.613619540183734,
+        "planet1": {
+          "id": 3,
+          "longitude": 13.222395389331822,
+          "name": "Venus",
+          "symbol": "♀"
+        },
+        "planet2": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        }
+      },
+      {
+        "angle": 90,
+        "applying": true,
+        "aspect": "Cuadratura",
+        "aspect_symbol": "□",
+        "exact_angle": 94.0472296576549,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 4.047229657654896,
+        "planet1": {
+          "id": 3,
+          "longitude": 13.222395389331822,
+          "name": "Venus",
+          "symbol": "♀"
+        },
+        "planet2": {
+          "id": 7,
+          "longitude": 279.17516573167694,
+          "name": "Urano",
+          "symbol": "♅"
+        }
+      },
+      {
+        "angle": 60,
+        "applying": true,
+        "aspect": "Sextil",
+        "aspect_symbol": "⚹",
+        "exact_angle": 64.24921119279605,
+        "max_orb": 6,
+        "nature": "harmonious",
+        "orb": 4.249211192796054,
+        "planet1": {
+          "id": 4,
+          "longitude": 348.5968740536154,
+          "name": "Marte",
+          "symbol": "♂"
+        },
+        "planet2": {
+          "id": 8,
+          "longitude": 284.34766286081936,
+          "name": "Neptuno",
+          "symbol": "♆"
+        }
+      },
+      {
+        "angle": 180,
+        "applying": false,
+        "aspect": "Oposición",
+        "aspect_symbol": "☍",
+        "exact_angle": 175.26111298832873,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 4.738887011671267,
+        "planet1": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        },
+        "planet2": {
+          "id": 8,
+          "longitude": 284.34766286081936,
+          "name": "Neptuno",
+          "symbol": "♆"
+        }
+      },
+      {
+        "angle": 0,
+        "applying": false,
+        "aspect": "Conjunción",
+        "aspect_symbol": "☌",
+        "exact_angle": 5.172497129142414,
+        "max_orb": 8,
+        "nature": "neutral",
+        "orb": 5.172497129142414,
+        "planet1": {
+          "id": 7,
+          "longitude": 279.17516573167694,
+          "name": "Urano",
+          "symbol": "♅"
+        },
+        "planet2": {
+          "id": 8,
+          "longitude": 284.34766286081936,
+          "name": "Neptuno",
+          "symbol": "♆"
+        }
+      },
+      {
+        "angle": 90,
+        "applying": false,
+        "aspect": "Cuadratura",
+        "aspect_symbol": "□",
+        "exact_angle": 84.08921184610762,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 5.910788153892383,
+        "planet1": {
+          "id": 9,
+          "longitude": 226.15762894633235,
+          "name": "Plutón",
+          "symbol": "♇"
+        },
+        "planet2": {
+          "id": 10,
+          "longitude": 310.24684079243997,
+          "name": "Nodo Norte",
+          "symbol": "☊"
+        }
+      },
+      {
+        "angle": 0,
+        "applying": true,
+        "aspect": "Conjunción",
+        "aspect_symbol": "☌",
+        "exact_angle": 6.3091103619768205,
+        "max_orb": 8,
+        "nature": "neutral",
+        "orb": 6.3091103619768205,
+        "planet1": {
+          "id": 1,
+          "longitude": 301.55246887370896,
+          "name": "Luna",
+          "symbol": "☽"
+        },
+        "planet2": {
+          "id": 6,
+          "longitude": 295.24335851173214,
+          "name": "Saturno",
+          "symbol": "♄"
+        }
+      },
+      {
+        "angle": 120,
+        "applying": true,
+        "aspect": "Trígono",
+        "aspect_symbol": "△",
+        "exact_angle": 113.62690810509997,
+        "max_orb": 8,
+        "nature": "harmonious",
+        "orb": 6.373091894900028,
+        "planet1": {
+          "id": 2,
+          "longitude": 37.97457096591934,
+          "name": "Mercurio",
+          "symbol": "☿"
+        },
+        "planet2": {
+          "id": 8,
+          "longitude": 284.34766286081936,
+          "name": "Neptuno",
+          "symbol": "♆"
+        }
+      },
+      {
+        "angle": 90,
+        "applying": true,
+        "aspect": "Cuadratura",
+        "aspect_symbol": "□",
+        "exact_angle": 96.42210209221037,
+        "max_orb": 8,
+        "nature": "challenging",
+        "orb": 6.422102092210366,
+        "planet1": {
+          "id": 1,
+          "longitude": 301.55246887370896,
+          "name": "Luna",
+          "symbol": "☽"
+        },
+        "planet2": {
+          "id": 2,
+          "longitude": 37.97457096591934,
+          "name": "Mercurio",
+          "symbol": "☿"
+        }
+      },
+      {
+        "angle": 120,
+        "applying": true,
+        "aspect": "Trígono",
+        "aspect_symbol": "△",
+        "exact_angle": 126.54885309718426,
+        "max_orb": 8,
+        "nature": "harmonious",
+        "orb": 6.548853097184264,
+        "planet1": {
+          "id": 5,
+          "longitude": 99.60877584914809,
+          "name": "Júpiter",
+          "symbol": "♃"
+        },
+        "planet2": {
+          "id": 9,
+          "longitude": 226.15762894633235,
+          "name": "Plutón",
+          "symbol": "♇"
+        }
+      },
+      {
+        "angle": 120,
+        "applying": true,
+        "aspect": "Trígono",
+        "aspect_symbol": "△",
+        "exact_angle": 113.18512111851581,
+        "max_orb": 8,
+        "nature": "harmonious",
+        "orb": 6.814878881484191,
+        "planet1": {
+          "id": 0,
+          "longitude": 54.73758999222477,
+          "name": "Sol",
+          "symbol": "☉"
+        },
+        "planet2": {
+          "id": 1,
+          "longitude": 301.55246887370896,
+          "name": "Luna",
+          "symbol": "☽"
+        }
+      }
+    ],
+    "birth_datetime": "1990-05-15T14:30:00",
+    "chart_summary": {
+      "ascendant": {
+        "degree_in_sign": 22.132327512224407,
+        "longitude": 172.1323275122244,
+        "sign": "Virgo",
+        "sign_symbol": "♍"
+      },
+      "aspect_counts": {
+        "challenging": 8,
+        "harmonious": 10,
+        "minor": 4,
+        "neutral": 2
+      },
+      "dominant_element": "Tierra",
+      "elements": {
+        "Agua": 3,
+        "Aire": 1,
+        "Fuego": 1,
+        "Tierra": 5
+      },
+      "midheaven": {
+        "degree_in_sign": 22.350949561716433,
+        "longitude": 82.35094956171643,
+        "sign": "Géminis",
+        "sign_symbol": "♊"
+      },
+      "moon_sign": "Acuario",
+      "retrograde_planets": [
+        "Mercurio",
+        "Saturno",
+        "Urano",
+        "Neptuno",
+        "Plutón"
+      ],
+      "sun_sign": "Tauro",
+      "total_aspects": 24
+    },
+    "created_at": "2025-12-15T15:11:05.857611",
+    "house_system": "P",
+    "houses": {
+      "ascendant": {
+        "degree_in_sign": 22.132327512224407,
+        "longitude": 172.1323275122244,
+        "sign": "Virgo",
+        "sign_symbol": "♍"
+      },
+      "house_system": "P",
+      "houses": {
+        "1": {
+          "cusp_longitude": 172.1323275122244,
+          "degree_in_sign": 22.132327512224407,
+          "element": "Tierra",
+          "number": 1,
+          "sign": "Virgo",
+          "sign_symbol": "♍"
+        },
+        "10": {
+          "cusp_longitude": 82.35094956171643,
+          "degree_in_sign": 22.350949561716433,
+          "element": "Aire",
+          "number": 10,
+          "sign": "Géminis",
+          "sign_symbol": "♊"
+        },
+        "11": {
+          "cusp_longitude": 112.54200525699935,
+          "degree_in_sign": 22.542005256999346,
+          "element": "Agua",
+          "number": 11,
+          "sign": "Cáncer",
+          "sign_symbol": "♋"
+        },
+        "12": {
+          "cusp_longitude": 142.67558389237502,
+          "degree_in_sign": 22.675583892375016,
+          "element": "Fuego",
+          "number": 12,
+          "sign": "Leo",
+          "sign_symbol": "♌"
+        },
+        "2": {
+          "cusp_longitude": 201.32030446022867,
+          "degree_in_sign": 21.32030446022867,
+          "element": "Aire",
+          "number": 2,
+          "sign": "Libra",
+          "sign_symbol": "♎"
+        },
+        "3": {
+          "cusp_longitude": 231.8662827467309,
+          "degree_in_sign": 21.86628274673089,
+          "element": "Agua",
+          "number": 3,
+          "sign": "Escorpio",
+          "sign_symbol": "♏"
+        },
+        "4": {
+          "cusp_longitude": 262.35094956171645,
+          "degree_in_sign": 22.350949561716448,
+          "element": "Fuego",
+          "number": 4,
+          "sign": "Sagitario",
+          "sign_symbol": "♐"
+        },
+        "5": {
+          "cusp_longitude": 292.54200525699935,
+          "degree_in_sign": 22.542005256999346,
+          "element": "Tierra",
+          "number": 5,
+          "sign": "Capricornio",
+          "sign_symbol": "♑"
+        },
+        "6": {
+          "cusp_longitude": 322.675583892375,
+          "degree_in_sign": 22.675583892375016,
+          "element": "Aire",
+          "number": 6,
+          "sign": "Acuario",
+          "sign_symbol": "♒"
+        },
+        "7": {
+          "cusp_longitude": 352.1323275122244,
+          "degree_in_sign": 22.13232751222438,
+          "element": "Agua",
+          "number": 7,
+          "sign": "Piscis",
+          "sign_symbol": "♓"
+        },
+        "8": {
+          "cusp_longitude": 21.32030446022867,
+          "degree_in_sign": 21.32030446022867,
+          "element": "Fuego",
+          "number": 8,
+          "sign": "Aries",
+          "sign_symbol": "♈"
+        },
+        "9": {
+          "cusp_longitude": 51.86628274673092,
+          "degree_in_sign": 21.866282746730917,
+          "element": "Tierra",
+          "number": 9,
+          "sign": "Tauro",
+          "sign_symbol": "♉"
+        }
+      },
+      "midheaven": {
+        "degree_in_sign": 22.350949561716433,
+        "longitude": 82.35094956171643,
+        "sign": "Géminis",
+        "sign_symbol": "♊"
+      }
+    },
+    "id": 3,
+    "interpretations": {},
+    "is_favorite": false,
+    "latitude": 19.4326,
+    "location_name": "Ciudad de México, México",
+    "longitude": -99.1332,
+    "name": "Carta Natal Detallada",
+    "notes": null,
+    "planetary_positions": {
+      "0": {
+        "degree_in_sign": 24.73758999222477,
+        "distance": 1.0109778216979846,
+        "element": "Tierra",
+        "latitude": -2.3418481213650307e-06,
+        "longitude": 54.73758999222477,
+        "name": "Sol",
+        "quality": "Fijo",
+        "retrograde": false,
+        "sign": "Tauro",
+        "sign_symbol": "♉",
+        "speed": 0.9640933010741365,
+        "symbol": "☉"
+      },
+      "1": {
+        "degree_in_sign": 1.5524688737089605,
+        "distance": 0.0026329014955680822,
+        "element": "Aire",
+        "latitude": -0.7652453692168076,
+        "longitude": 301.55246887370896,
+        "name": "Luna",
+        "quality": "Fijo",
+        "retrograde": false,
+        "sign": "Acuario",
+        "sign_symbol": "♒",
+        "speed": 12.440876876844303,
+        "symbol": "☽"
+      },
+      "10": {
+        "degree_in_sign": 10.246840792439968,
+        "longitude": 310.24684079243997,
+        "name": "Nodo Norte",
+        "sign": "Acuario",
+        "sign_symbol": "♒",
+        "symbol": "☊"
+      },
+      "2": {
+        "degree_in_sign": 7.974570965919341,
+        "distance": 0.6052629735911124,
+        "element": "Tierra",
+        "latitude": -2.5868726990502555,
+        "longitude": 37.97457096591934,
+        "name": "Mercurio",
+        "quality": "Fijo",
+        "retrograde": true,
+        "sign": "Tauro",
+        "sign_symbol": "♉",
+        "speed": -0.09364237854591174,
+        "symbol": "☿"
+      },
+      "3": {
+        "degree_in_sign": 13.222395389331822,
+        "distance": 1.0406070892833554,
+        "element": "Fuego",
+        "latitude": -1.8076363843488599,
+        "longitude": 13.222395389331822,
+        "name": "Venus",
+        "quality": "Cardinal",
+        "retrograde": false,
+        "sign": "Aries",
+        "sign_symbol": "♈",
+        "speed": 1.1412113592262478,
+        "symbol": "♀"
+      },
+      "4": {
+        "degree_in_sign": 18.59687405361541,
+        "distance": 1.454527247377661,
+        "element": "Agua",
+        "latitude": -1.7337132050753896,
+        "longitude": 348.5968740536154,
+        "name": "Marte",
+        "quality": "Mutable",
+        "retrograde": false,
+        "sign": "Piscis",
+        "sign_symbol": "♓",
+        "speed": 0.7425724562162148,
+        "symbol": "♂"
+      },
+      "5": {
+        "degree_in_sign": 9.608775849148088,
+        "distance": 5.867030262686065,
+        "element": "Agua",
+        "latitude": 0.14312918946130057,
+        "longitude": 99.60877584914809,
+        "name": "Júpiter",
+        "quality": "Cardinal",
+        "retrograde": false,
+        "sign": "Cáncer",
+        "sign_symbol": "♋",
+        "speed": 0.18963116596645385,
+        "symbol": "♃"
+      },
+      "6": {
+        "degree_in_sign": 25.24335851173214,
+        "distance": 9.479483608211412,
+        "element": "Tierra",
+        "latitude": 0.1546812518263462,
+        "longitude": 295.24335851173214,
+        "name": "Saturno",
+        "quality": "Cardinal",
+        "retrograde": true,
+        "sign": "Capricornio",
+        "sign_symbol": "♑",
+        "speed": -0.017464003987592007,
+        "symbol": "♄"
+      },
+      "7": {
+        "degree_in_sign": 9.175165731676941,
+        "distance": 18.669240567906247,
+        "element": "Tierra",
+        "latitude": -0.31489210010100144,
+        "longitude": 279.17516573167694,
+        "name": "Urano",
+        "quality": "Cardinal",
+        "retrograde": true,
+        "sign": "Capricornio",
+        "sign_symbol": "♑",
+        "speed": -0.024820612233273108,
+        "symbol": "♅"
+      },
+      "8": {
+        "degree_in_sign": 14.347662860819355,
+        "distance": 29.542367914234475,
+        "element": "Tierra",
+        "latitude": 0.8725218599791594,
+        "longitude": 284.34766286081936,
+        "name": "Neptuno",
+        "quality": "Cardinal",
+        "retrograde": true,
+        "sign": "Capricornio",
+        "sign_symbol": "♑",
+        "speed": -0.014884865942064245,
+        "symbol": "♆"
+      },
+      "9": {
+        "degree_in_sign": 16.157628946332352,
+        "distance": 28.69588945492666,
+        "element": "Agua",
+        "latitude": 15.990869704025542,
+        "longitude": 226.15762894633235,
+        "name": "Plutón",
+        "quality": "Fijo",
+        "retrograde": true,
+        "sign": "Escorpio",
+        "sign_symbol": "♏",
+        "speed": -0.027693378595129315,
+        "symbol": "♇"
+      }
+    },
+    "timezone": "America/Mexico_City",
+    "updated_at": "2025-12-15T15:11:05.857615",
+    "user_id": 11
+  },
+  "message": "Carta natal calculada exitosamente"
+}

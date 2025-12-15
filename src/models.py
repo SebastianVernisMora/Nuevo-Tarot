@@ -45,14 +45,21 @@ class User(db.Model):
         return check_password_hash(self.password_hash, password)
     
     def is_premium(self):
-        """Verifica si el usuario tiene plan premium activo"""
-        if self.subscription_plan != 'premium':
+        """
+        Verifica si el usuario tiene plan premium activo o trial válido
+        Incluye: basico, profesional, empresarial (y legacy 'premium')
+        """
+        # Plan gratuito no es premium
+        if self.subscription_plan == 'free':
             return False
         
+        # Verificar fecha de expiración
         if self.subscription_end and self.subscription_end < datetime.utcnow():
             return False
         
-        return True
+        # Planes premium: premium (legacy), basico, profesional, empresarial
+        premium_plans = ['premium', 'basico', 'profesional', 'empresarial']
+        return self.subscription_plan in premium_plans
     
     def to_dict(self, include_email=False):
         """Convierte el usuario a diccionario"""
@@ -150,17 +157,21 @@ class Subscription(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
     
     # Datos de suscripción
-    plan = db.Column(db.String(20), nullable=False)  # 'free' o 'premium'
-    status = db.Column(db.String(20), default='active')  # 'active', 'cancelled', 'expired'
+    plan = db.Column(db.String(20), nullable=False)  # 'basico', 'profesional', 'empresarial'
+    status = db.Column(db.String(20), default='pending')  # 'pending', 'trial', 'active', 'cancelled', 'expired'
     
     # Fechas
     start_date = db.Column(db.DateTime, default=datetime.utcnow)
     end_date = db.Column(db.DateTime, nullable=True)
+    trial_end_date = db.Column(db.DateTime, nullable=True)  # 24 horas desde solicitud
     
-    # Pago (para futuras integraciones)
+    # Pago
     payment_method = db.Column(db.String(50), nullable=True)
     amount = db.Column(db.Float, nullable=True)
     currency = db.Column(db.String(3), default='USD')
+    payment_confirmed = db.Column(db.Boolean, default=False)
+    payment_confirmed_at = db.Column(db.DateTime, nullable=True)
+    payment_confirmed_by = db.Column(db.String(100), nullable=True)  # Admin que confirma
     
     # Metadata
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -339,4 +350,132 @@ class AspectRecord(db.Model):
             },
             'interpretation': self.interpretation,
             'created_at': self.created_at.isoformat()
+        }
+
+
+class Lead(db.Model):
+    """Modelo para captura de leads de ventas"""
+    __tablename__ = 'leads'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    
+    # Información de contacto
+    contact_name = db.Column(db.String(200), nullable=False)
+    contact_email = db.Column(db.String(200), nullable=False)
+    contact_phone = db.Column(db.String(50), nullable=True)
+    company_name = db.Column(db.String(200), nullable=True)
+    
+    # Plan solicitado
+    requested_plan = db.Column(db.String(20), nullable=False)  # 'basico', 'profesional', 'empresarial'
+    plan_price = db.Column(db.Float, nullable=False)
+    
+    # Facturación
+    requires_invoice = db.Column(db.Boolean, default=False)
+    rfc = db.Column(db.String(20), nullable=True)
+    fiscal_address = db.Column(db.Text, nullable=True)
+    
+    # Solución personalizada
+    requires_custom_solution = db.Column(db.Boolean, default=False)
+    custom_solution_details = db.Column(db.Text, nullable=True)
+    
+    # Estado del lead
+    status = db.Column(db.String(20), default='new')  # 'new', 'contacted', 'negotiating', 'closed_won', 'closed_lost'
+    assigned_to = db.Column(db.String(100), nullable=True)  # Vendedor asignado
+    
+    # Notas internas
+    sales_notes = db.Column(db.Text, nullable=True)
+    
+    # Metadata
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    contacted_at = db.Column(db.DateTime, nullable=True)
+    
+    # Relación
+    user = db.relationship('User', backref='leads')
+    
+    def to_dict(self):
+        """Convierte el lead a diccionario"""
+        return {
+            'id': self.id,
+            'user_id': self.user_id,
+            'contact_name': self.contact_name,
+            'contact_email': self.contact_email,
+            'contact_phone': self.contact_phone,
+            'company_name': self.company_name,
+            'requested_plan': self.requested_plan,
+            'plan_price': self.plan_price,
+            'requires_invoice': self.requires_invoice,
+            'requires_custom_solution': self.requires_custom_solution,
+            'custom_solution_details': self.custom_solution_details,
+            'status': self.status,
+            'created_at': self.created_at.isoformat(),
+            'updated_at': self.updated_at.isoformat()
+        }
+
+
+class Invoice(db.Model):
+    """Modelo para facturas generadas"""
+    __tablename__ = 'invoices'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    lead_id = db.Column(db.Integer, db.ForeignKey('leads.id'), nullable=True)
+    subscription_id = db.Column(db.Integer, db.ForeignKey('subscriptions.id'), nullable=True)
+    
+    # Número de factura (generado automáticamente)
+    invoice_number = db.Column(db.String(50), unique=True, nullable=False, index=True)
+    
+    # Datos del cliente
+    client_name = db.Column(db.String(200), nullable=False)
+    client_email = db.Column(db.String(200), nullable=False)
+    client_rfc = db.Column(db.String(20), nullable=False)
+    client_address = db.Column(db.Text, nullable=False)
+    
+    # Concepto
+    concept = db.Column(db.String(500), nullable=False)
+    plan_name = db.Column(db.String(50), nullable=False)
+    
+    # Montos
+    subtotal = db.Column(db.Float, nullable=False)
+    iva_rate = db.Column(db.Float, default=0.16)  # 16%
+    iva_amount = db.Column(db.Float, nullable=False)
+    total = db.Column(db.Float, nullable=False)
+    currency = db.Column(db.String(3), default='USD')
+    
+    # Estado
+    status = db.Column(db.String(20), default='generated')  # 'generated', 'sent', 'paid', 'cancelled'
+    sent_at = db.Column(db.DateTime, nullable=True)
+    paid_at = db.Column(db.DateTime, nullable=True)
+    
+    # Archivo PDF (opcional, almacenar ruta o base64)
+    pdf_path = db.Column(db.String(500), nullable=True)
+    
+    # Metadata
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    
+    # Relaciones
+    user = db.relationship('User', backref='invoices')
+    lead = db.relationship('Lead', backref='invoice')
+    subscription = db.relationship('Subscription', backref='invoice')
+    
+    def to_dict(self):
+        """Convierte la factura a diccionario"""
+        return {
+            'id': self.id,
+            'invoice_number': self.invoice_number,
+            'client_name': self.client_name,
+            'client_email': self.client_email,
+            'client_rfc': self.client_rfc,
+            'concept': self.concept,
+            'plan_name': self.plan_name,
+            'subtotal': self.subtotal,
+            'iva_rate': self.iva_rate,
+            'iva_amount': self.iva_amount,
+            'total': self.total,
+            'currency': self.currency,
+            'status': self.status,
+            'created_at': self.created_at.isoformat(),
+            'sent_at': self.sent_at.isoformat() if self.sent_at else None,
+            'paid_at': self.paid_at.isoformat() if self.paid_at else None
         }

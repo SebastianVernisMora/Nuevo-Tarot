@@ -21,6 +21,12 @@ pytz==2023.3
 # Gemini AI
 google-generativeai==0.3.2
 
+# Email service
+resend==0.8.0
+
+# HTTP requests (for email service)
+requests==2.31.0
+
 # REMOVED HEAVY DEPENDENCIES FOR VERCEL:
 # - numpy (50-80 MB) - not needed for basic tarot readings
 # - matplotlib (100-150 MB) - not needed for API

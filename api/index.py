@@ -99,6 +99,24 @@ except ImportError as e:
     logger.warning(f"⚠️  Subscription routes not loaded: {e}")
 
 try:
+    from routes.lead_routes import lead_bp
+    app.register_blueprint(lead_bp)
+    ROUTES_LOADED['lead'] = True
+    logger.info("✅ Lead routes loaded")
+except ImportError as e:
+    ROUTES_LOADED['lead'] = False
+    logger.warning(f"⚠️  Lead routes not loaded: {e}")
+
+try:
+    from routes.admin_routes import admin_bp
+    app.register_blueprint(admin_bp)
+    ROUTES_LOADED['admin'] = True
+    logger.info("✅ Admin routes loaded")
+except ImportError as e:
+    ROUTES_LOADED['admin'] = False
+    logger.warning(f"⚠️  Admin routes not loaded: {e}")
+
+try:
     from routes.astrology_routes import astrology_bp
     app.register_blueprint(astrology_bp)
     ROUTES_LOADED['astrology'] = True

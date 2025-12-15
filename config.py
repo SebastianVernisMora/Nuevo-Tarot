@@ -3,6 +3,10 @@ Configuración de la aplicación Flask
 """
 import os
 from datetime import timedelta
+from dotenv import load_dotenv
+
+# Cargar variables de entorno desde .env
+load_dotenv()
 
 class Config:
     """Configuración base"""
@@ -41,9 +45,82 @@ class Config:
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
     JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)
     
-    # Freemium Limits
+    # Planes de Suscripción (Precios Anuales en USD)
+    SUBSCRIPTION_PLANS = {
+        'free': {
+            'name': 'Plan Gratuito',
+            'price': 0,
+            'annual_price': 0,
+            'daily_readings': 3,
+            'allowed_spreads': ['una_carta', 'tres_cartas'],
+            'features': [
+                '3 lecturas diarias',
+                'Tiradas básicas',
+                'Historial limitado'
+            ]
+        },
+        'basico': {
+            'name': 'Plan Básico',
+            'price': 500,
+            'annual_price': 500,
+            'daily_readings': -1,  # Ilimitado
+            'allowed_spreads': 'all',
+            'features': [
+                'Lecturas ilimitadas',
+                'Todas las tiradas',
+                'Historial completo',
+                'Interpretaciones con IA',
+                'Soporte por email'
+            ]
+        },
+        'profesional': {
+            'name': 'Plan Profesional',
+            'price': 1000,
+            'annual_price': 1000,
+            'daily_readings': -1,
+            'allowed_spreads': 'all',
+            'features': [
+                'Todo lo del Plan Básico',
+                'Cartas natales astrológicas',
+                'Análisis de aspectos planetarios',
+                'Exportar lecturas en PDF',
+                'Soporte prioritario',
+                'API access'
+            ]
+        },
+        'empresarial': {
+            'name': 'Plan Empresarial',
+            'price': 1500,
+            'annual_price': 1500,
+            'daily_readings': -1,
+            'allowed_spreads': 'all',
+            'features': [
+                'Todo lo del Plan Profesional',
+                'Soluciones personalizadas',
+                'Múltiples usuarios',
+                'White label option',
+                'Integración personalizada',
+                'Gestor de cuenta dedicado',
+                'SLA garantizado'
+            ]
+        }
+    }
+    
+    # IVA Configuration
+    IVA_RATE = 0.16  # 16% IVA México
+    
+    # Trial Period
+    TRIAL_PERIOD_HOURS = 24  # 24 horas de prueba
+    
+    # Freemium Limits (deprecated, usar SUBSCRIPTION_PLANS)
     FREE_DAILY_READINGS = 3
     FREE_ALLOWED_SPREADS = ['una_carta', 'tres_cartas']
+    
+    # Resend Email Configuration
+    RESEND_API_KEY = os.environ.get('RESEND_API_KEY')
+    SALES_EMAIL = os.environ.get('SALES_EMAIL', 'ventas@tarotmistico.com')
+    INVOICE_FROM_EMAIL = os.environ.get('INVOICE_FROM_EMAIL', 'facturas@tarotmistico.com')
+    ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL')  # Tu email de Outlook
     
     # CORS - Allow Vercel domains
     CORS_ORIGINS = os.environ.get('CORS_ORIGINS', '').split(',') if os.environ.get('CORS_ORIGINS') else [

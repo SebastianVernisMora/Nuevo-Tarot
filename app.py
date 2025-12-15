@@ -6,6 +6,7 @@ from flask_cors import CORS
 from flask_migrate import Migrate
 from config import Config
 from src.auth import init_jwt
+from src.models import db
 import os
 
 # Importar blueprints
@@ -13,7 +14,8 @@ from routes.auth_routes import auth_bp
 from routes.user_routes import user_bp
 from routes.reading_routes import reading_bp
 from routes.subscription_routes import subscription_bp
-from routes.astrology_routes import astrology_bp
+from routes.lead_routes import lead_bp
+from routes.admin_routes import admin_bp
 
 
 def create_app(config_class=Config):
@@ -22,15 +24,28 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     
     # Inicializar extensiones
+    db.init_app(app)
     init_jwt(app)
     CORS(app, origins=config_class.CORS_ORIGINS, supports_credentials=True)
+    
+    # Crear tablas
+    with app.app_context():
+        db.create_all()
     
     # Registrar blueprints
     app.register_blueprint(auth_bp)
     app.register_blueprint(user_bp)
     app.register_blueprint(reading_bp)
     app.register_blueprint(subscription_bp)
-    app.register_blueprint(astrology_bp)
+    app.register_blueprint(lead_bp)
+    app.register_blueprint(admin_bp)
+    
+    # Astrology (optional - requires heavy dependencies)
+    try:
+        from routes.astrology_routes import astrology_bp
+        app.register_blueprint(astrology_bp)
+    except ImportError:
+        print("⚠️  Astrology routes not loaded (missing dependencies)")
     
     # Rutas básicas
     @app.route('/')

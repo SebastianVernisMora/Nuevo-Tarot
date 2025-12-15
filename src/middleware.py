@@ -7,6 +7,20 @@ from datetime import date
 from config import Config
 
 
+def check_premium_or_trial_access(user_id: int) -> bool:
+    """
+    Verifica si el usuario tiene acceso premium (plan activo o trial válido)
+    
+    Args:
+        user_id: ID del usuario
+        
+    Returns:
+        True si tiene acceso premium
+    """
+    from src.trial_manager import trial_manager
+    return trial_manager.can_user_access_premium_features(user_id)
+
+
 class FreemiumMiddleware:
     """Middleware para gestionar límites del plan freemium"""
     
@@ -16,9 +30,9 @@ class FreemiumMiddleware:
         Verifica si el usuario puede realizar una lectura
         Retorna (puede_leer: bool, mensaje: str, lecturas_restantes: int)
         """
-        # Usuarios premium no tienen límites
-        if user.is_premium():
-            return True, "Usuario premium - sin límites", -1
+        # Usuarios premium o en trial válido no tienen límites
+        if user.is_premium() or check_premium_or_trial_access(user.id):
+            return True, "Usuario premium/trial - sin límites", -1
         
         # Obtener o crear registro de uso para hoy
         today = date.today()
@@ -47,8 +61,8 @@ class FreemiumMiddleware:
         Verifica si el usuario puede acceder a un tipo de tirada
         Retorna (puede_acceder: bool, mensaje: str)
         """
-        # Usuarios premium tienen acceso a todo
-        if user.is_premium():
+        # Usuarios premium o en trial válido tienen acceso a todo
+        if user.is_premium() or check_premium_or_trial_access(user.id):
             return True, "Acceso completo"
         
         # Usuarios free solo pueden usar tiradas básicas
@@ -115,11 +129,14 @@ class FreemiumMiddleware:
 def require_reading_limit(f):
     """Decorador para verificar límite de lecturas"""
     from functools import wraps
-    from auth import get_current_user
+    from flask_jwt_extended import get_jwt_identity
     
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        user = get_current_user()
+        user_id = get_jwt_identity()
+        if isinstance(user_id, str):
+            user_id = int(user_id)
+        user = User.query.get(user_id)
         if not user:
             return jsonify({'error': 'No autenticado'}), 401
         
@@ -141,12 +158,15 @@ def require_reading_limit(f):
 def require_spread_access(f):
     """Decorador para verificar acceso a tipo de tirada"""
     from functools import wraps
-    from auth import get_current_user
+    from flask_jwt_extended import get_jwt_identity
     from flask import request
     
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        user = get_current_user()
+        user_id = get_jwt_identity()
+        if isinstance(user_id, str):
+            user_id = int(user_id)
+        user = User.query.get(user_id)
         if not user:
             return jsonify({'error': 'No autenticado'}), 401
         
